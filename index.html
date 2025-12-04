@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Section 计时器</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>三段计时器</h1>
+      <p>按顺序记录 Section B、Section C、Section A 的用时，第三次记录后自动停止。</p>
+    </header>
+
+    <section class="timer-panel">
+      <div class="time-display" id="time-display">00:00.000</div>
+      <div class="controls">
+        <button id="start-btn" class="btn primary">开始</button>
+        <button id="pause-btn" class="btn">暂停</button>
+        <button id="record-btn" class="btn accent">记录当前段</button>
+        <button id="reset-btn" class="btn ghost">重置</button>
+      </div>
+      <p class="hint">提示：点击“开始”后即可计时；每次点击“记录当前段”会依次填充 Section B → Section C → Section A。</p>
+    </section>
+
+    <section class="results">
+      <h2>Section 记录</h2>
+      <ol class="section-list" id="section-list">
+        <li data-section="Section B">
+          <span class="label">Section B</span>
+          <span class="value" id="section-b">--:--.---</span>
+        </li>
+        <li data-section="Section C">
+          <span class="label">Section C</span>
+          <span class="value" id="section-c">--:--.---</span>
+        </li>
+        <li data-section="Section A">
+          <span class="label">Section A</span>
+          <span class="value" id="section-a">--:--.---</span>
+        </li>
+      </ol>
+      <div class="total">
+        <span>总用时</span>
+        <strong id="total">00:00.000</strong>
+      </div>
+      <p class="status" id="status">等待开始计时…</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
